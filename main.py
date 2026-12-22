@@ -209,8 +209,10 @@ def on_batch(state, batch):
                 held_wash += 1
 
     # Trade-count insurance late in a quiet window: four small probes at
-    # three checkpoints guarantee the 8-trade guardrail even if no
-    # washout or trend signal ever fired in the final window.
+    # three checkpoints guarantee the 8-trade guardrail even if no meme
+    # washout or trend signal ever fired in the final window. Probes use
+    # the majors because their pools stay deepest in thin holiday flow,
+    # so the insurance round trips cost the least impact.
     if seq in (48, 54, 60) and sent < 12:
         ordered = {o["symbol"] for o in orders}
         for symbol in ("SOL", "WETH", "JITOSOL", "RAY"):
