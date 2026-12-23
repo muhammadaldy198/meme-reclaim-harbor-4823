@@ -16,9 +16,12 @@ and cuts that leg when the basket rolls below minus half a percent.
 
 Risk controls sit well inside the guardrails. A 10% equity drawdown
 from the peak liquidates everything and stands the bot down for a
-day. Small late probes in the deepest major pools keep the trade
-count above the minimum in a window where nothing else fires. The
-bot is deterministic: no clock, no environment, no randomness.
+day, far inside the 25% drawdown limit. Small late probes in the
+deepest major pools keep the trade count above the eight-trade
+minimum in a window where nothing else fires, and they use majors
+rather than memecoins because major pools stay deepest when holiday
+flow thins out, so those insurance round trips pay the least impact.
+The bot is deterministic: no clock, no environment, no randomness.
 """
 
 import os
